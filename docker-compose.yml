@@ -1,0 +1,32 @@
+services:
+  backend:
+    build: ./backend
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=sqlite:////app/data/recoverai.db
+      - JWT_SECRET=${JWT_SECRET:-dev-secret-change-me-in-prod-please}
+      - ADMIN_EMAIL=${ADMIN_EMAIL:-founder@recoverai.dev}
+      - ADMIN_PASSWORD=${ADMIN_PASSWORD:-recoverAI@2026}
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY:-}
+      - ANTHROPIC_MODEL=${ANTHROPIC_MODEL:-claude-haiku-4-5}
+      - RAZORPAY_KEY_ID=${RAZORPAY_KEY_ID:-}
+      - RAZORPAY_KEY_SECRET=${RAZORPAY_KEY_SECRET:-}
+      - RAZORPAY_MODE=${RAZORPAY_MODE:-mock}
+      - CORS_ORIGINS=http://localhost:5173,http://localhost:4173
+    volumes:
+      - recoverai_data:/app/data
+    command: >
+      sh -c "python -m seed_demo_data; uvicorn app.main:app --host 0.0.0.0 --port 8000"
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "4173:4173"
+    environment:
+      - VITE_API_URL=http://localhost:8000
+    depends_on:
+      - backend
+
+volumes:
+  recoverai_data:

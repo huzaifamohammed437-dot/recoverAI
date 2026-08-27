@@ -1,0 +1,58 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { @apply border-ink-border; }
+  html { @apply scroll-smooth; }
+  body {
+    @apply bg-ink text-paper font-body antialiased;
+    background-image:
+      radial-gradient(circle at 1px 1px, rgba(234,243,241,0.035) 1px, transparent 0);
+    background-size: 22px 22px;
+  }
+  h1, h2, h3, h4 { @apply font-display; }
+  ::selection { @apply bg-gold/30 text-paper; }
+
+  input, select, textarea {
+    @apply bg-ink-raised border border-ink-border rounded-lg px-3 py-2 text-sm text-paper
+           placeholder:text-paper-dim focus:outline-none focus:ring-1 focus:ring-gold/60 focus:border-gold/60
+           transition-colors;
+  }
+  button { @apply transition-colors; }
+
+  /* Visible keyboard focus everywhere, respecting the brief's a11y floor */
+  a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, [tabindex]:focus-visible {
+    @apply outline outline-2 outline-offset-2 outline-gold/70;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-ink-surface border border-ink-border rounded-2xl shadow-card;
+  }
+  .btn-primary {
+    @apply bg-gold text-ink font-semibold rounded-lg px-4 py-2 text-sm hover:bg-gold-soft active:scale-[0.98] disabled:opacity-40 disabled:pointer-events-none;
+  }
+  .btn-secondary {
+    @apply bg-ink-raised text-paper border border-ink-border rounded-lg px-4 py-2 text-sm hover:border-gold/50 active:scale-[0.98] disabled:opacity-40 disabled:pointer-events-none;
+  }
+  .btn-ghost {
+    @apply text-paper-muted hover:text-paper rounded-lg px-3 py-1.5 text-sm;
+  }
+  .label-eyebrow {
+    @apply font-mono text-[11px] tracking-[0.18em] uppercase text-gold/80;
+  }
+  .pill {
+    @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium;
+  }
+}
